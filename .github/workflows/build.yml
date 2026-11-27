@@ -2,7 +2,8 @@ name: Build Android APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -22,13 +23,13 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
 
-      - name: Generate gradle wrapper if missing and build Debug APK
+      - name: Build Debug APK
         run: |
           if [ ! -f "./gradlew" ]; then
             gradle wrapper --gradle-version 8.7 --distribution-type all
           fi
           chmod +x ./gradlew
-          ./gradlew assembleDebug --no-build-cache
+          ./gradlew assembleDebug --no-daemon --no-build-cache
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
